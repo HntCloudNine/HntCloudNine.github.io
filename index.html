@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tanvee Galaxy</title>
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at center,#050510,#000);
+  overflow:hidden;
+  height:100vh;
+}
+
+/* center glow */
+.core{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:120px;
+  height:120px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,#ff8bdc,#ff2ea6,#ff0080);
+  box-shadow:0 0 60px #ff2ea6,0 0 120px #ff0080;
+}
+
+/* orbit container */
+.orbit{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform-style:preserve-3d;
+  animation:spin 20s linear infinite;
+}
+
+/* each text */
+.name{
+  position:absolute;
+  color:#ffb3e6;
+  font-size:22px;
+  font-family:Verdana;
+  text-shadow:0 0 8px #ff66cc,0 0 20px #ff0099;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="core"></div>
+
+<div class="orbit" id="orbit"></div>
+
+<script>
+const orbit=document.getElementById("orbit");
+const count=40;     // number of Tanvee texts
+const radius=220;
+
+for(let i=0;i<count;i++){
+  const angle=(i/count)*2*Math.PI;
+
+  let t=document.createElement("div");
+  t.className="name";
+  t.innerText="Tanvee";
+
+  let x=Math.cos(angle)*radius;
+  let y=Math.sin(angle)*radius;
+
+  t.style.transform=`translate(${x}px,${y}px) rotate(${i*9}deg)`;
+
+  orbit.appendChild(t);
+}
+</script>
+
+</body>
+</html>
